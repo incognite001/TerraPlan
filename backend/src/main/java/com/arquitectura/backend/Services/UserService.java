@@ -3,11 +3,19 @@ package com.arquitectura.backend.Services;
 import com.arquitectura.backend.Entities.User;
 import com.arquitectura.backend.Repository.UserRepository;
 import org.springframework.stereotype.Service;
+import java.util.Optional;
 
 @Service
-public class UserService extends GenericService<User, Long> {//NOS AYUDA CON NO ESCRIBIR EL CODIGO REPETITIVO EN TODAS LAS ENTIDADES
+public class UserService extends GenericService<User, Long> {
 
-    public UserService(UserRepository repository) {
-        super(repository);
+    private final UserRepository userRepository;
+
+    public UserService(UserRepository userRepository) {
+        super(userRepository);
+        this.userRepository = userRepository;
+    }
+
+    public Optional<User> login(String correo, String password) {
+        return userRepository.findByCorreoAndPassword(correo, password);
     }
 }

@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDateTime;
 import java.util.List;
 
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/climas")
 public class ClimaController {
@@ -46,7 +47,7 @@ public class ClimaController {
         climaservice.eliminar(id);
     }
 
-    @GetMapping("/ubicacion/{id}")//consulta usando lat y long
+    @GetMapping("/ubicacion/{id}")//para lat y lon
     public ClimaDto obtenerClima(
             @PathVariable Long id)
             throws Exception {
@@ -58,7 +59,7 @@ public class ClimaController {
                 ubicacion
         );
     }
-    @GetMapping("/promedios/{ubicacionId}/{inicio}/{fin}")//promedios de temperatura, viento, humedad
+    @GetMapping("/promedios/{ubicacionId}/{inicio}/{fin}")
     public PromedioClimaDto promedioClimaDto(
             @PathVariable Long ubicacionId,
             @PathVariable String inicio,

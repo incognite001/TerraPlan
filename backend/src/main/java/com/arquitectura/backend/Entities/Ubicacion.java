@@ -1,5 +1,7 @@
 package com.arquitectura.backend.Entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.*;
 import java.util.List;
@@ -15,6 +17,10 @@ public class Ubicacion {
     private String ciudad;
     private String pais;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "usuario_id")
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private User usuario;
     @OneToMany(mappedBy = "ubicacion")
     private List<Clima> climas;
     @OneToOne(mappedBy = "ubicacion")

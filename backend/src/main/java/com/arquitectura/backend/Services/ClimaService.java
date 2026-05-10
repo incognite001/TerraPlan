@@ -23,8 +23,7 @@ public class ClimaService extends GenericService<Clima, Long> {
         this.restTemplate = restTemplate;
         this.repository=repository;
     }
-    public ClimaDto obtenerClima(//pregunta por clima de una ubicacion usando
-                                 //lat y long de una ubicacion en bd
+    public ClimaDto obtenerClima(
             Ubicacion ubicacion)throws Exception{
         double lat=ubicacion.getLatitud();
         double lon=ubicacion.getLongitud();
@@ -54,19 +53,13 @@ public class ClimaService extends GenericService<Clima, Long> {
 
         Clima clima = new Clima();
 
-        //dto para mostrar datos actuales
-        dto.setPais(
-                root.path("sys").path("country").asText());
-
-        dto.setCiudad(
-                root.path("name").asText());
-
-
         dto.setEstado(
-                root.path("weather").get(0)
+                root.path("weather")
+                        .get(0)
                         .path("description")
                         .asText()
         );
+
         dto.setTemperatura(
                 root.path("main")
                         .path("temp")
@@ -85,7 +78,6 @@ public class ClimaService extends GenericService<Clima, Long> {
                         .asDouble()
         );
 
-        //aqui guarda datos
         clima.setEstado(
                 root.path("weather")
                         .get(0)
@@ -116,7 +108,6 @@ public class ClimaService extends GenericService<Clima, Long> {
         repository.save(clima);
         return dto;
     }
-
     public PromedioClimaDto promedioClimaDto(Long ubicacionId, LocalDateTime inicio, LocalDateTime fin) {
 
         List<Clima> climas =

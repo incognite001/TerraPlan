@@ -4,9 +4,12 @@ import org.springframework.web.bind.annotation.*;
 import com.arquitectura.backend.Entities.User;
 import com.arquitectura.backend.Services.UserService;
 import java.util.List;
-
+import java.util.Optional;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 @RestController
 @RequestMapping("/users")
+@CrossOrigin(origins = "*")
 public class UserController {
 
     private final UserService service;
@@ -36,5 +39,13 @@ public class UserController {
     public void eliminar(@PathVariable Long id){
         service.eliminar(id);
     }
-
+    @PostMapping("/login")
+    public ResponseEntity<?> validarLogin(@RequestBody User loginUser) {
+        Optional<User> usuarioValido = service.login(loginUser.getCorreo(), loginUser.getPassword());
+        if (usuarioValido.isPresent()) {
+            return ResponseEntity.ok(usuarioValido.get());
+        } else {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Correo o contraseña incorrectos");
+        }
+    }
 }
