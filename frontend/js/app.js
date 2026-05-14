@@ -180,14 +180,13 @@ document.getElementById('btn-save').addEventListener('click', async () => {
     btnSave.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Procesando...';
     btnSave.disabled = true;
 
-    const ubicacion = { 
-        latitud: lat, 
+    const ubicacion = {
+        latitud: lat,
         longitud: lng,
-        usuario: { id: sesionLocal.id } 
+        usuario: { id: sesionLocal.id }
     };
-
     try {
-        const resUbicacion = await fetch(`${BASE_URL}/ubicaciones`, {
+        const resUbicacion = await fetch(`${BASE_URL}/ubicaciones/guardarpais`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(ubicacion)
