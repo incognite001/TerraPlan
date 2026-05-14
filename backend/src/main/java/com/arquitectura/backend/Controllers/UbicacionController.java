@@ -46,5 +46,12 @@ public class UbicacionController {
 
         return ResponseEntity.ok(misUbicaciones);
     }
+    @PostMapping("/guardarpais")
+    public Ubicacion guardar1(
+            @RequestBody Ubicacion ubi
+    ) throws Exception {
+
+        return service.guardarpais(ubi);
+    }
 
 }
